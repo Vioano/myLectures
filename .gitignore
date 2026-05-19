@@ -1,5 +1,10 @@
 ._*
 .DS_Store
+.venv
+.venv/
+__pycache__/
+*.py[cod]
+media/
 **/.ipynb_checkpoints/
 **/exports/*
 !**/exports/README.md
