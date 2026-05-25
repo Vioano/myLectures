@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working in this repository. Keep project-structure, Git, cleanup, and multi-agent rules synchronized with `AGENTS.md`.
 
 ## Project overview
 
@@ -37,11 +37,33 @@ catalog.md        视频目录索引
 
 ## Git conventions
 
+- Keep this directory as a Git repository. If an agent ever finds it is not Git-initialized, initialize Git before making project changes.
+- Local Git identity for this repo should be `nikolastar <staryxyx@gmail.com>`.
 - Commit after each meaningful set of changes.
 - Run `git status --short` before committing; only stage files relevant to the current task.
 - Short, clear commit messages explaining purpose.
-- Never commit `._*`, `.DS_Store`, `.ipynb_checkpoints/`, `exports/*` (gitignored).
+- Never commit `._*`, `.DS_Store`, `.ipynb_checkpoints/`, `exports/*`, `.venv/` (gitignored where applicable).
 - Don't revert or mix unrelated changes from other ongoing work.
+
+## macOS external-drive cleanup
+
+This repository may live under `/Volumes` on an external drive. macOS can create AppleDouble metadata files such as `._AGENTS.md` and `._videos`.
+
+- Periodically run `dot_clean .` from the repository root, especially after copying files, rendering assets, generating files in bulk, before commits, and before or after branch switches.
+- After `dot_clean .`, run `git status --short` and confirm that no `._*` or `.DS_Store` files are being committed.
+- `.gitignore` ignores common macOS metadata files, but agents should still clean them so the external-drive workspace stays tidy.
+
+## Multi-agent branch workflow
+
+Multiple agents or subagents may work in parallel, but their changes must be isolated by branch.
+
+- Each agent starts from the latest `main` and creates a dedicated branch, for example `codex/<short-task>` or `agent/<name>-<short-task>`.
+- Do not share a task branch between multiple agents.
+- Prefer `git worktree` for concurrent work, for example `git worktree add ../myLectures-<task> -b codex/<task> main`.
+- Keep each branch scoped to its task. Be careful with shared files such as `catalog.md`, `pyproject.toml`, `uv.lock`, and reusable code under `lib/`.
+- Each agent commits meaningful completed chunks on its own branch.
+- Before merging, run `dot_clean .`, `git status --short`, and any relevant tests or render checks.
+- Update `main` before merging or rebasing task branches, resolve conflicts deliberately, merge back to `main`, then confirm the final worktree is clean.
 
 ## Shared assets and code
 
