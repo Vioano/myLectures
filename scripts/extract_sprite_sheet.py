@@ -163,13 +163,23 @@ def detected_grid_cells(
     cells: dict[tuple[int, int], tuple[int, int, int, int]] = {}
     x_bounds_by_row: list[list[tuple[int, int]]] = []
     component_meta: list[list[dict[str, object]]] = []
+    nominal_cell_width = image.width / cols
+    nominal_cell_height = image.height / rows
+    pad_x = round(nominal_cell_width * 0.16)
+    pad_top = max(3, round(nominal_cell_height * 0.035))
+    pad_bottom = max(3, round(nominal_cell_height * 0.03))
     for row_index, row in enumerate(grouped_rows):
         x_centers = [float(item["center"][0]) for item in row]
         x_bounds: list[tuple[int, int]] = []
         for col_index in range(cols):
             left = 0 if col_index == 0 else round((x_centers[col_index - 1] + x_centers[col_index]) / 2)
             right = image.width if col_index == cols - 1 else round((x_centers[col_index] + x_centers[col_index + 1]) / 2)
-            top, bottom = y_bounds[row_index]
+            bbox = row[col_index]["bbox"]
+            component_left, component_top, component_right, component_bottom = bbox
+            top = max(0, int(component_top) - pad_top)
+            bottom = min(image.height, int(component_bottom) + pad_bottom)
+            left = max(left, int(component_left) - pad_x)
+            right = min(right, int(component_right) + pad_x)
             cells[(row_index, col_index)] = (left, top, right, bottom)
             x_bounds.append((left, right))
         x_bounds_by_row.append(x_bounds)
@@ -189,6 +199,11 @@ def detected_grid_cells(
         "component_count": len(components),
         "selected_component_count": expected,
         "min_area": min_area,
+        "component_crop_padding": {
+            "x": pad_x,
+            "top": pad_top,
+            "bottom": pad_bottom,
+        },
         "row_centers": [round(item, 2) for item in row_centers],
         "x_bounds_by_row": x_bounds_by_row,
         "y_bounds": y_bounds,
@@ -198,6 +213,47 @@ def detected_grid_cells(
 
 def alpha_bbox(image: Image.Image) -> tuple[int, int, int, int] | None:
     return image.getchannel("A").getbbox()
+
+
+def remove_tiny_alpha_components(image: Image.Image, min_area: int = 24) -> Image.Image:
+    alpha = image.getchannel("A")
+    width, height = alpha.size
+    data = alpha.load()
+    visited = bytearray(width * height)
+    output = image.copy()
+    output_pixels = output.load()
+
+    def index(x: int, y: int) -> int:
+        return y * width + x
+
+    for y in range(height):
+        for x in range(width):
+            idx = index(x, y)
+            if visited[idx] or data[x, y] < 32:
+                continue
+
+            queue: deque[tuple[int, int]] = deque([(x, y)])
+            component: list[tuple[int, int]] = []
+            visited[idx] = 1
+
+            while queue:
+                cx, cy = queue.popleft()
+                component.append((cx, cy))
+                for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                    if nx < 0 or ny < 0 or nx >= width or ny >= height:
+                        continue
+                    nidx = index(nx, ny)
+                    if visited[nidx] or data[nx, ny] < 32:
+                        continue
+                    visited[nidx] = 1
+                    queue.append((nx, ny))
+
+            if len(component) < min_area:
+                for px, py in component:
+                    r, g, b, _ = output_pixels[px, py]
+                    output_pixels[px, py] = (r, g, b, 0)
+
+    return output
 
 
 def largest_component_bbox(image: Image.Image) -> tuple[int, int, int, int] | None:
@@ -351,7 +407,7 @@ def main() -> None:
             col = action.start_col + offset
             left, top, right, bottom = cell_bounds[(action.row, col)]
             raw = sheet.crop((left, top, right, bottom))
-            raw_frames.append(chroma_key_to_alpha(raw))
+            raw_frames.append(remove_tiny_alpha_components(chroma_key_to_alpha(raw)))
 
         stabilized, frame_meta = stabilize_action(raw_frames, padding)
         action_dir = frame_root / action.name
