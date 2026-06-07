@@ -6,6 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 
 This is a B站 (Bilibili) educational video production repo for a "Mathematical Methods for Physics" (数学物理方法) course. Videos use animation (Manim/Remotion) for explanation and Jupyter Notebooks for exercises. Voiceovers are converted to an anime character voice (Bocchi the Rock! inspired). Full spec and course design Q&A live in [init.md](init.md).
 
+## Boundary with learning vault
+
+`/Volumes/bocchi/myLectures` is the dedicated Obsidian vault and Git production repo for formal video outlines, scripts, storyboards, notebooks, animation code, assets, and version control. `~/Documents/learning` is the user's daily learning vault for personal study, reading notes, ideas, derivations, Zotero context, and capability tracking.
+
+Default relationship: learning is the brain, myLectures is the production studio. Do not sync, copy, or embed the whole learning vault into this repo. Do not use symlinks or hard links to share the same real files. Do not commit learning's `.obsidian/`, `.agents/` learning state, review queues, or personal MOCs into this repo.
+
+Knowledge content may cross the boundary when useful: if the user points to scripts, Clippings, concept notes, or course notes in learning, read them as source material and rewrite them into formal files such as `videos/NNNN-slug/script.md`, `storyboard.md`, `NNNN-slug.md`, or `notebook.ipynb`. The authoritative production version lives in this repo, with source notes recorded when helpful.
+
+Long-term understanding created during video production may be written back to learning only when the user asks. Do not write render outputs, temporary assets, project scripts, Git state, Obsidian workspace config, or production pipeline state back to learning. Unless explicitly requested, do not modify learning's `.agents/LEARNING_STATE.md`, queues, capability snapshots, or daily plans.
+
 ## Repository structure
 
 ```

@@ -11,6 +11,18 @@
 - 声音生产链路包含后期声音转换，目标是形成系列化、角色化的课程风格。
 - 详细课程设定和问答见 `init.md`。
 
+## 与 learning vault 的边界和同步
+
+`/Volumes/bocchi/myLectures` 是视频课的独立 Obsidian vault 和 Git 生产仓库，负责正式视频提纲、文案、分镜、Notebook、动画代码、素材和版本控制。`~/Documents/learning` 是用户的日常学习 vault，负责个人学习、读书笔记、灵感、推导、Zotero 上下文和长期能力追踪。
+
+两边的默认关系是：**learning 做大脑，myLectures 做片场**。不要把整个 `~/Documents/learning` 同步、复制或嵌入进本仓库；不要用 symlink/硬链接共享同一批真实文件；不要把 learning 的 `.obsidian/`、`.agents/` 学习状态、复习队列或个人 MOC 当作本仓库的一部分提交。
+
+制作知识内容时可以互相交流：如果用户提到 learning 中的文案、Clippings、概念笔记或课程笔记，agent 可以按需读取并提炼素材，然后在本仓库中改写成正式生产文件，例如 `videos/NNNN-slug/script.md`、`videos/NNNN-slug/storyboard.md`、`videos/NNNN-slug/NNNN-slug.md` 或配套 `notebook.ipynb`。正式视频版本以本仓库文件为准，必要时在稿件中记录素材来源。
+
+视频制作中产生的长期知识沉淀，可以按用户要求回写到 learning 的概念笔记、课程笔记或复习记录；但不要把渲染产物、临时素材、项目脚本、Git 分支状态、Obsidian workspace 配置或视频生产流水线状态回写到 learning。
+
+除非用户明确要求，myLectures 的 agent 不要主动修改 learning 的 `.agents/LEARNING_STATE.md`、学习队列、能力快照或日常学习计划。跨 vault 操作应只围绕知识内容、文案素材和可复用理解，其他方面保持隔离，少互相打扰。
+
 ## 仓库结构
 
 ```text
