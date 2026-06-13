@@ -1,0 +1,12 @@
+{
+  "id": "obsidian-excalive-plugin",
+  "name": "Excalive",
+  "version": "2.22.3",
+  "minAppVersion": "1.5.7",
+  "description": "Private Excalidraw fork for Obsidian with live collaboration experiments.",
+  "author": "Zsolt Viczian",
+  "authorUrl": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
+  "fundingUrl": "https://ko-fi.com/zsolt",
+  "helpUrl": "https://github.com/zsviczian/obsidian-excalidraw-plugin#readme",
+  "isDesktopOnly": false
+} 
