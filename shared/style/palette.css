@@ -1,0 +1,50 @@
+:root {
+  color-scheme: dark;
+
+  --ml-board: #111713;
+  --ml-board-2: #18221c;
+  --ml-chalk: #f4f1e8;
+  --ml-chalk-muted: #c9c7bd;
+
+  --ml-ryo-blue: #516b9f;
+  --ml-ryo-blue-deep: #24385e;
+  --ml-ryo-blue-soft: #d7e2f6;
+
+  --ml-kita-red: #e46962;
+  --ml-kita-red-deep: #8e2f32;
+  --ml-kita-red-soft: #f8d8d4;
+
+  --ml-nijika-yellow: #eec467;
+  --ml-nijika-yellow-deep: #7a5420;
+  --ml-nijika-yellow-soft: #fff1b8;
+
+  --ml-bocchi-pink: #d17684;
+  --ml-bocchi-pink-deep: #7f3c52;
+  --ml-bocchi-pink-soft: #f5d2da;
+}
+
+.ml-theme-board {
+  background: var(--ml-board);
+  color: var(--ml-chalk);
+}
+
+.ml-theme-board-soft {
+  background: var(--ml-board-2);
+  color: var(--ml-chalk);
+}
+
+.ml-accent-ryo {
+  color: var(--ml-ryo-blue);
+}
+
+.ml-accent-kita {
+  color: var(--ml-kita-red);
+}
+
+.ml-accent-nijika {
+  color: var(--ml-nijika-yellow);
+}
+
+.ml-accent-bocchi {
+  color: var(--ml-bocchi-pink);
+}
