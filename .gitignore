@@ -8,8 +8,16 @@ media/
 **/.ipynb_checkpoints/
 **/exports/*
 !**/exports/README.md
+node_modules/
+dist/
+out/
+.manim/
+**/.manim/
 
-# Obsidian local state and sensitive plugin auth.
+# The Obsidian vault now lives in the nested vault/ repository.
+/.obsidian/
+
+# Legacy root-vault local state and sensitive plugin auth.
 .obsidian/workspace*.json
 .obsidian/plugins/copilot/data.json
 .obsidian/plugins/copilot/data.json.bak-*
